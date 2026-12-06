@@ -17,6 +17,18 @@ app.use(helmet.xssFilter()); // X-XSS-Protection: 1; mode=block
 app.use(helmet.noCache()); // no-store / no-cache / Pragma / Expires / Surrogate-Control
 app.use(helmet.hidePoweredBy({ setTo: 'PHP 7.4.3' })); // fake X-Powered-By
 
+// Newer Node versions removed res._headers, which the FCC test route
+// (routes/fcctesting.js, not editable) relies on to report response headers.
+app.use((req, res, next) => {
+  if (typeof res._headers === 'undefined') {
+    Object.defineProperty(res, '_headers', {
+      get: () => res.getHeaders(),
+      configurable: true,
+    });
+  }
+  next();
+});
+
 app.use('/public', express.static(process.cwd() + '/public'));
 app.use('/assets', express.static(process.cwd() + '/assets'));
 
