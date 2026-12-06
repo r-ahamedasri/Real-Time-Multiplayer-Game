@@ -1,8 +1,11 @@
 class Collectible {
-  constructor({x, y, value, id}) {
-
+  constructor({ x = 0, y = 0, value = 1, id }) {
+    this.x = x;
+    this.y = y;
+    this.value = value;
+    this.id = id;
+    this.size = 20;
   }
-
 }
 
 /*
@@ -11,6 +14,6 @@ class Collectible {
 */
 try {
   module.exports = Collectible;
-} catch(e) {}
+} catch (e) {}
 
 export default Collectible;
